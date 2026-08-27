@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Such Proxy, Much Unblocker, WOW!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .doge-title {
+            font-size: 3em;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+            transform: rotate(-2deg);
+        }
+
+        .doge-subtitle {
+            font-size: 1.5em;
+            color: #FF6B6B;
+            margin-bottom: 20px;
+            transform: rotate(1deg);
+        }
+
+        .doge-words {
+            font-size: 2em;
+            color: #4ECDC4;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .input-group {
+            margin: 30px 0;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid #FFD700;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: 'Comic Sans MS', cursive;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            box-shadow: 0 0 10px #FFD700;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Comic Sans MS', cursive;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-unblocker {
+            background: #FF6B6B;
+            color: white;
+        }
+
+        .btn-unblocker:hover {
+            background: #FF5252;
+            transform: scale(1.05);
+        }
+
+        .btn-clear {
+            background: #4ECDC4;
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background: #45B7AA;
+            transform: scale(1.05);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #F0F0F0;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-link {
+            word-break: break-all;
+            color: #FF6B6B;
+            font-weight: bold;
+        }
+
+        .copy-btn {
+            background: #95E1D3;
+            color: #2C3E50;
+            padding: 8px 15px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #7DD3C0;
+        }
+
+        .doge-img {
+            font-size: 4em;
+            margin: 20px 0;
+            animation: wobble 2s infinite;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-2deg); }
+            75% { transform: rotate(2deg); }
+        }
+
+        .wow-text {
+            font-size: 1.3em;
+            color: #FF6B6B;
+            font-weight: bold;
+            margin: 10px 0;
+            transform: rotate(-1deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="doge-img">🐕</div>
+        <h1 class="doge-title">Doge Unblocker</h1>
+        <p class="doge-subtitle">Much Proxy, Such Unblock</p>
+        
+        <div class="doge-words">
+            <div class="wow-text">wow</div>
+            <div>such privacy</div>
+            <div class="wow-text">very bypass</div>
+            <div>much access</div>
+            <div class="wow-text">such freedom</div>
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="urlInput" placeholder="Enter website URL (e.g., youtube.com)" />
+        </div>
+
+        <div class="button-group">
+            <button class="btn-unblocker" onclick="unblockURL()">🔓 Unblock (Much WOW)</button>
+            <button class="btn-clear" onclick="clearResult()">Clear</button>
+        </div>
+
+        <div class="result" id="result">
+            <p>Such Unblocked! 🎉</p>
+            <p class="result-link" id="resultLink"></p>
+            <button class="copy-btn" onclick="copyToClipboard()">Copy Link</button>
+        </div>
+    </div>
+
+    <script>
+        function unblockURL() {
+            const url = document.getElementById('urlInput').value.trim();
+            
+            if (!url) {
+                alert('wow such empty much input');
+                return;
+            }
+
+            let proxyURL = url;
+            
+            // Add https:// if no protocol
+            if (!proxyURL.startsWith('http://') && !proxyURL.startsWith('https://')) {
+                proxyURL = 'https://' + proxyURL;
+            }
+
+            // Use multiple proxy services for flexibility
+            const proxies = [
+                `https://cors-anywhere.herokuapp.com/${proxyURL}`,
+                `https://api.allorigins.win/raw?url=${encodeURIComponent(proxyURL)}`,
+                `https://textproxy.com/?u=${btoa(proxyURL)}&b=button_go&tb=on`
+            ];
+
+            const resultElement = document.getElementById('result');
+            const resultLink = document.getElementById('resultLink');
+            
+            resultLink.textContent = proxies[0];
+            resultElement.classList.add('show');
+        }
+
+        function clearResult() {
+            document.getElementById('urlInput').value = '';
+            document.getElementById('result').classList.remove('show');
+        }
+
+        function copyToClipboard() {
+            const text = document.getElementById('resultLink').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copied! Much Success! 🐕');
+            });
+        }
+
+        // Allow Enter key to unblock
+        document.getElementById('urlInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                unblockURL();
+            }
+        });
+    </script>
+</body>
+</html>
